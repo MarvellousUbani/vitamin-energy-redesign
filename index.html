@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vitamin Energy homepage redesign: two directions</title>
+<meta name="description" content="Two working homepage concepts for the VitaminEnergy.com redesign. Design mockups, not the live store.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2715%27 fill=%27%23FF6B0A%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%277%27 fill=%27%23FFC21A%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+:root { --ink: #1B1020; --orange: #FF6B0A; --night: #170B2B; --sun: #FFC21A; --pad: clamp(20px, 5vw, 80px); }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font: 400 17px/1.55 'Instrument Sans', system-ui, sans-serif; color: var(--ink); background: #fff; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ul { margin: 0; padding: 0; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid #715BE5; outline-offset: 4px; border-radius: 6px; }
+header { padding: clamp(40px, 8vw, 110px) var(--pad) clamp(28px, 4vw, 56px); max-width: 78rem; }
+h1 { font-family: 'Anybody', sans-serif; font-weight: 900; font-stretch: 115%; font-size: clamp(2.3rem, 6.4vw, 5.4rem); line-height: .95; letter-spacing: -.01em; text-wrap: balance; }
+header p { margin-top: 22px; font-size: clamp(1.05rem, 1.6vw, 1.3rem); max-width: 54ch; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 2.4vw, 32px); padding: 0 var(--pad); }
+.card { display: grid; grid-template-rows: auto 1fr; border-radius: 22px; overflow: hidden; text-decoration: none; transition: transform .25s cubic-bezier(.2,.7,.2,1); }
+.card:hover { transform: translateY(-6px); }
+.card img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+.card div { padding: clamp(22px, 3vw, 40px); display: grid; gap: 14px; align-content: start; }
+.card--a { background: var(--orange); color: #1C0B02; }
+.card--b { background: var(--night); color: #fff; }
+.card h2 { font-size: clamp(1.9rem, 3.6vw, 3.2rem); line-height: .95; }
+.card--a h2 { font-family: 'Anybody', sans-serif; font-weight: 900; font-stretch: 112%; }
+.card--b h2 { font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; text-transform: uppercase; font-size: clamp(2.4rem, 4.6vw, 4.2rem); line-height: .88; }
+.card p { max-width: 44ch; }
+.card b { justify-self: start; margin-top: 6px; padding: 12px 22px; border-radius: 99px; font-weight: 700; }
+.card--a b { background: #1C0B02; color: var(--orange); }
+.card--b b { background: var(--sun); color: var(--night); border-radius: 8px; }
+.notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 4vw, 56px); padding: clamp(48px, 8vw, 110px) var(--pad); }
+.notes h3 { font-size: 1.15rem; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 2px solid var(--ink); }
+.notes ul { list-style: none; display: grid; gap: 10px; }
+footer { padding: 0 var(--pad) 56px; font-size: .9rem; color: #5b5262; max-width: 80ch; }
+@media (max-width: 860px) { .pair, .notes { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .card { transition: none; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Vitamin Energy homepage, two directions</h1>
+  <p>Two working homepage concepts for the VitaminEnergy.com redesign. Both use the store's current products, claims and prices. Open each one, scroll it, and try it on a phone.</p>
+</header>
+
+<main>
+  <div class="pair">
+    <a class="card card--a" href="a/">
+      <img src="assets/preview-a.jpg" width="1440" height="900" alt="Concept A hero: an orange page with a 3D Orange Tango shot bottle and a flavor picker">
+      <div>
+        <h2>A. Pick your flavor</h2>
+        <p>Flavor leads. Choose one and the whole page, and the 3D bottle, changes color with it. Made to get people trying three flavors instead of one.</p>
+        <b>Open concept A</b>
+      </div>
+    </a>
+    <a class="card card--b" href="b/">
+      <img src="assets/preview-b.jpg" width="1440" height="900" alt="Concept B hero: a sunrise sky with the shot bottle in front of a rising sun">
+      <div>
+        <h2>B. The seven-hour day</h2>
+        <p>Benefit leads. The page follows one shot from 7 AM to 2 PM, then asks what today needs: Immune+, Focus+ or Workout+. Made for cold traffic from media buys.</p>
+        <b>Open concept B</b>
+      </div>
+    </a>
+  </div>
+
+  <section class="notes">
+    <div>
+      <h3>Taken from the live site</h3>
+      <ul>
+        <li>Product and flavor names, and review counts per flavor.</li>
+        <li>The $29.95 12-pack price and free shipping over $59.</li>
+        <li>Clinical trial results, guarantee, FAQ and retailer list.</li>
+        <li>The Extra Strength lines and the flavor each one links to.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Stand-ins in the mockup</h3>
+      <ul>
+        <li>The bottle label is placeholder art drawn in code. The real label drops in as one image.</li>
+        <li>The logo is set in type until the brand files arrive.</li>
+        <li>Flavors without a visible price on the live homepage assume $29.95.</li>
+        <li>Checkout, email signup and account links are switched off.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>How it becomes a Shopify theme</h3>
+      <ul>
+        <li>Each band of the page is a theme section with editable blocks.</li>
+        <li>Flavors, prices and reviews come from the store, not from code.</li>
+        <li>The page is readable before the 3D loads, and falls back to a flat bottle where 3D is not available.</li>
+        <li>Fonts and scripts are self-hosted, with no third-party requests.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Design concepts by Marvellous Ubani for Vitamin Energy. These pages are mockups and are not the live store.</p>
+</footer>
+</body>
+</html>

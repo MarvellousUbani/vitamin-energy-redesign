@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vitamin Energy homepage, concept B: the seven-hour day</title>
+<meta name="description" content="Homepage redesign concept for Vitamin Energy. Design mockup, not the live store.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2715%27 fill=%27%23FF6B0A%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%277%27 fill=%27%23FFC21A%27/%3E%3C/svg%3E">
+<link rel="preload" href="../assets/fonts/big-shoulders-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/fonts.css">
+<script type="importmap">{ "imports": { "three": "../assets/vendor/three.module.min.js" } }</script>
+<style>
+:root {
+  --night: #170B2B; --plum: #3B1466; --rose: #B02A6B; --ember: #FF5A00; --sun: #FFC21A;
+  --ink: #170B2B; --paper: #ffffff; --violet: #715BE5;
+  --display: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
+  --body: 'Albert Sans', system-ui, sans-serif;
+  --pad: clamp(20px, 4.5vw, 72px);
+  --ease: cubic-bezier(.2,.7,.2,1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body { margin: 0; font: 400 17px/1.55 var(--body); color: var(--ink); background: var(--paper); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+a { color: inherit; }
+button, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; border-radius: 4px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+#stage { position: fixed; top: 0; left: 0; width: 100%; height: 100lvh; z-index: 1; pointer-events: none; }
+.z { position: relative; z-index: 2; }
+
+.display { font-family: var(--display); font-weight: 900; text-transform: uppercase; line-height: .88; letter-spacing: .005em; }
+h2.display { font-size: clamp(2.8rem, 7.4vw, 6.4rem); text-wrap: balance; }
+.lede { font-size: clamp(1.05rem, 1.5vw, 1.25rem); max-width: 48ch; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 1.6em; border: 0; border-radius: 8px; background: var(--sun); color: var(--ink); font-family: var(--display); font-weight: 800; font-size: 1.3rem; text-transform: uppercase; letter-spacing: .03em; text-decoration: none; transition: transform .2s var(--ease), background-color .2s; }
+.btn:hover { transform: translateY(-2px); background: #FFD34F; }
+.btn:active { transform: none; }
+.btn--ink { background: var(--ink); color: #fff; }
+.btn--ink:hover { background: var(--plum); }
+.btn--small { min-height: 42px; font-size: 1.05rem; padding: 0 1.1em; }
+.link { font-weight: 700; text-underline-offset: .25em; text-decoration-thickness: 2px; }
+
+/* ---------- header ---------- */
+.nav { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 28px; height: 64px; padding: 0 var(--pad); background: rgba(23,11,43,.86); backdrop-filter: blur(12px); color: #fff; }
+.wordmark { font-family: var(--display); font-weight: 900; font-size: 1.7rem; text-transform: uppercase; letter-spacing: .02em; text-decoration: none; margin-right: auto; white-space: nowrap; }
+.wordmark i { font-style: normal; color: var(--sun); }
+.nav__links { display: flex; gap: 26px; }
+.nav__links a { text-decoration: none; font-weight: 600; font-size: .95rem; }
+.nav__links a:hover { color: var(--sun); }
+@media (max-width: 860px) { .nav__links { display: none; } }
+@media (max-width: 480px) { .nav__cta span { display: none; } }
+
+/* ---------- hero: sunrise ---------- */
+.hero { position: relative; overflow: hidden; margin-top: -64px; padding: calc(64px + clamp(24px, 5vh, 56px)) var(--pad) 0; min-height: max(660px, 100svh); color: #fff; background: linear-gradient(180deg, var(--night) 0%, var(--plum) 42%, var(--rose) 66%, var(--ember) 86%, var(--sun) 100%); display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-rows: 1fr auto; column-gap: 24px; }
+.sun { position: absolute; left: 50%; top: 62%; width: min(44vw, 620px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 50% 38%, #FFF6C2, var(--sun) 46%, #FF8A00 100%); box-shadow: 0 0 140px 40px rgba(255,194,26,.45); transform: translate(-50%, calc(-50% - var(--rise, 0) * 26vh)); will-change: transform; pointer-events: none; }
+.hero__stage { position: relative; align-self: stretch; min-height: 0; }
+.hero__slot { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 100%; height: min(70svh, 660px); cursor: grab; touch-action: pan-y; }
+.hero__slot:active { cursor: grabbing; }
+.hero__copy { align-self: center; padding-bottom: 4vh; }
+.hero h1 { font-size: clamp(4rem, 11.6vw, 11.5rem); line-height: .82; }
+.hero h1 sup { font-size: .22em; vertical-align: top; position: relative; top: .5em; font-weight: 700; }
+.hero__copy p { margin-top: 26px; font-size: clamp(1.05rem, 1.5vw, 1.3rem); max-width: 36ch; }
+.hero__cta { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
+.ruler { grid-column: 1 / -1; color: var(--ink); padding: 0 0 22px; }
+.ruler p { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font-weight: 700; margin-bottom: 10px; }
+.ruler p b { font-family: var(--display); font-weight: 900; font-size: 1.6rem; text-transform: uppercase; }
+.ruler__bar { height: 12px; border-radius: 99px; background: rgba(23,11,43,.18); overflow: hidden; }
+.ruler__bar span { display: block; height: 100%; border-radius: 99px; background: var(--ink); transform-origin: left; animation: fill 2.4s .4s var(--ease) both; }
+@keyframes fill { from { transform: scaleX(0); } }
+.ruler ol { display: flex; justify-content: space-between; margin-top: 8px; font-family: var(--display); font-weight: 800; font-size: 1.05rem; }
+.fallback { display: none; height: 100%; }
+.no-webgl .fallback { display: grid; place-items: center; }
+.fallback svg { height: 100%; width: auto; }
+@media (max-width: 900px) {
+  .hero { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto; }
+  .hero__copy { display: contents; }
+  .hero__head { order: 1; }
+  .hero__stage { order: 2; height: 52svh; }
+  .hero__slot { height: 46svh; }
+  .sun { width: 80vw; top: 62%; }
+  .hero__cta { order: 3; margin: 0 0 28px; }
+  .hero__cta .link { color: var(--ink); }
+  .ruler { order: 4; }
+  .ruler ol li:nth-child(even) { display: none; }
+}
+
+/* ---------- sections ---------- */
+.sec { padding: clamp(72px, 11vw, 150px) var(--pad); }
+.sec__head { max-width: 62rem; margin-bottom: clamp(36px, 5vw, 72px); }
+.sec__head p { margin-top: 20px; }
+
+.day { background: linear-gradient(180deg, var(--sun) 0%, #FFD95A 22%, #FFF0B8 62%, #fff 100%); }
+.timeline { position: relative; max-width: 68rem; }
+.timeline::before, .timeline__fill { content: ''; position: absolute; left: 5px; top: 12px; bottom: 12px; width: 4px; border-radius: 4px; background: rgba(23,11,43,.14); }
+.timeline__fill { bottom: auto; height: calc((100% - 24px) * var(--day, 0)); background: var(--ember); }
+.timeline li { position: relative; display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); gap: 8px 40px; align-items: baseline; padding: 0 0 clamp(40px, 7vw, 84px) 44px; }
+.timeline li:last-child { padding-bottom: 0; }
+.timeline li::before { content: ''; position: absolute; left: 0; top: 12px; width: 14px; height: 14px; border-radius: 50%; background: var(--ink); }
+.timeline time { font-family: var(--display); font-weight: 900; font-size: clamp(3.4rem, 9vw, 7.4rem); line-height: .8; white-space: nowrap; }
+.timeline time small { font-size: .32em; font-weight: 800; margin-left: .15em; }
+.timeline h3 { font-family: var(--display); font-weight: 800; font-size: clamp(1.7rem, 3.2vw, 2.6rem); text-transform: uppercase; line-height: 1; }
+.timeline p { margin-top: 10px; max-width: 44ch; font-size: 1.08rem; }
+@media (max-width: 760px) { .timeline li { grid-template-columns: 1fr; padding-left: 34px; } }
+
+.needs { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(24px, 5vw, 80px); align-items: center; }
+.needs__slot { height: min(68vh, 620px); }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 34px 0 26px; }
+.tabs button { min-height: 50px; padding: 0 22px; border: 2px solid var(--ink); border-radius: 8px; background: none; font-family: var(--display); font-weight: 800; font-size: 1.4rem; text-transform: uppercase; letter-spacing: .02em; transition: background-color .2s, color .2s; }
+.tabs button[aria-selected="true"] { background: var(--ink); color: #fff; }
+.needs__text { font-size: 1.2rem; max-width: 40ch; min-height: 3.2em; }
+.needs__buy { margin-top: 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; font-weight: 600; }
+.label { margin-top: 40px; max-width: 26rem; border: 3px solid var(--ink); padding: 14px 16px 10px; }
+.label h3 { font-family: var(--display); font-weight: 900; font-size: 2.3rem; text-transform: uppercase; line-height: 1; padding-bottom: 8px; border-bottom: 10px solid var(--ink); }
+.label dl div { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid var(--ink); }
+.label dl div:last-of-type { border-bottom: 4px solid var(--ink); }
+.label dd { font-weight: 800; }
+.label p { font-size: .86rem; padding-top: 8px; }
+@media (max-width: 900px) {
+  .needs { grid-template-columns: 1fr; }
+  .needs__slot { height: 46svh; }
+}
+
+.trial { background: var(--night); color: #fff; }
+.trial .lede { color: rgba(255,255,255,.82); }
+.trial__grid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 2px solid rgba(255,255,255,.3); }
+.trial__grid li { padding: 26px 20px 6px 0; }
+.trial__grid li + li { padding-left: 24px; border-left: 1px solid rgba(255,255,255,.2); }
+.trial__grid b { display: block; font-family: var(--display); font-weight: 900; font-size: clamp(4.4rem, 10vw, 9rem); line-height: .82; color: var(--sun); }
+.trial__grid b small { font-size: .45em; }
+.trial__grid span { display: block; margin-top: 14px; font-size: 1.08rem; max-width: 16ch; }
+.trial .link { display: inline-block; margin-top: 36px; }
+.fine { font-size: .82rem; opacity: .72; margin-top: 14px; max-width: 70ch; }
+@media (max-width: 800px) {
+  .trial__grid { grid-template-columns: 1fr 1fr; }
+  .trial__grid li:nth-child(3) { padding-left: 0; border-left: 0; }
+  .trial__grid li:nth-child(n+3) { border-top: 1px solid rgba(255,255,255,.2); }
+}
+
+.lineup { padding-left: 0; padding-right: 0; overflow: hidden; }
+.lineup .sec__head { padding: 0 var(--pad); }
+.rail { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x proximity; padding: 4px var(--pad) 20px; scroll-padding-left: var(--pad); }
+.tile { flex: 0 0 clamp(190px, 21vw, 250px); scroll-snap-align: start; display: grid; grid-template-rows: auto 1fr auto; gap: 10px; min-height: 380px; padding: 18px; border-radius: 10px; background: var(--c); color: var(--o); }
+.tile h3 { font-family: var(--display); font-weight: 900; font-size: 2rem; text-transform: uppercase; line-height: .9; }
+.tile svg { height: 170px; width: auto; justify-self: center; align-self: center; filter: drop-shadow(0 14px 12px rgba(0,0,0,.25)); }
+.tile__meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-weight: 600; font-size: .92rem; }
+.tile .btn { background: var(--o); color: var(--c); }
+
+.who { display: grid; grid-template-columns: 1fr 1fr; gap: 0; padding-top: 0; }
+.who > div { padding: clamp(28px, 4vw, 56px); }
+.who > div:first-child { background: var(--ember); color: var(--ink); border-radius: 10px 0 0 10px; }
+.who > div:last-child { background: var(--plum); color: #fff; border-radius: 0 10px 10px 0; }
+.who h2 { font-size: clamp(2.4rem, 5.4vw, 4.6rem); }
+.who p { margin-top: 18px; font-size: 1.12rem; max-width: 38ch; }
+@media (max-width: 760px) {
+  .who { grid-template-columns: 1fr; }
+  .who > div:first-child { border-radius: 10px 10px 0 0; }
+  .who > div:last-child { border-radius: 0 0 10px 10px; }
+}
+
+.numbers { padding-top: 0; }
+.numbers ul { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 3px solid var(--ink); border-bottom: 3px solid var(--ink); }
+.numbers li { padding: 22px 18px 22px 0; }
+.numbers li + li { padding-left: 22px; border-left: 1px solid rgba(23,11,43,.25); }
+.numbers b { display: block; font-family: var(--display); font-weight: 900; font-size: clamp(2.8rem, 6vw, 5.2rem); line-height: .85; }
+.numbers span { display: block; margin-top: 8px; font-weight: 600; }
+@media (max-width: 760px) {
+  .numbers ul { grid-template-columns: 1fr 1fr; }
+  .numbers li:nth-child(3) { padding-left: 0; border-left: 0; }
+  .numbers li:nth-child(n+3) { border-top: 1px solid rgba(23,11,43,.25); }
+}
+
+.bundle { background: #FFF0B8; }
+.bundle__grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(280px, .7fr); gap: clamp(24px, 4vw, 64px); align-items: start; }
+.tiers { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.tiers label { position: relative; display: grid; gap: 4px; padding: 16px 12px; border: 2px solid var(--ink); border-radius: 10px; background: #fff; text-align: center; cursor: pointer; transition: background-color .2s, color .2s; }
+.tiers input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.tiers b { font-family: var(--display); font-weight: 900; font-size: 3rem; line-height: .85; }
+.tiers span { font-weight: 600; font-size: .9rem; }
+.tiers em { font-style: normal; font-size: .8rem; font-weight: 700; min-height: 1.3em; color: #A33A00; }
+.tiers label:has(:checked) { background: var(--ink); color: #fff; }
+.tiers label:has(:checked) em { color: var(--sun); }
+.tiers label:has(:focus-visible) { outline: 3px solid var(--violet); outline-offset: 3px; }
+.field { margin-top: 26px; display: grid; gap: 8px; max-width: 26rem; font-weight: 700; }
+.field select { min-height: 52px; padding: 0 14px; border: 2px solid var(--ink); border-radius: 8px; background: #fff; font-weight: 600; }
+.summary { padding: 26px; border-radius: 10px; background: var(--ink); color: #fff; }
+.summary h3 { font-family: var(--display); font-weight: 900; font-size: 2rem; text-transform: uppercase; line-height: 1; }
+.summary dl { margin: 16px 0 20px; display: grid; gap: 6px; }
+.summary dl div { display: flex; justify-content: space-between; gap: 12px; }
+.summary .total { margin-top: 8px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.25); font-weight: 800; font-size: 1.25rem; }
+.summary .btn { width: 100%; }
+.summary__note { margin-top: 12px; font-size: .86rem; color: rgba(255,255,255,.78); min-height: 2.8em; }
+@media (max-width: 900px) { .bundle__grid { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .tiers { grid-template-columns: repeat(3, 1fr); } }
+
+.close { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); }
+.close h2 { font-size: clamp(2.4rem, 5.4vw, 4.6rem); }
+.stores { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 4px 22px; font-family: var(--display); font-weight: 800; font-size: clamp(1.5rem, 2.6vw, 2.2rem); text-transform: uppercase; line-height: 1.1; }
+.faq details { border-top: 1px solid rgba(23,11,43,.2); }
+.faq details:last-child { border-bottom: 1px solid rgba(23,11,43,.2); }
+.faq summary { display: flex; justify-content: space-between; gap: 20px; padding: 18px 0; font-weight: 700; font-size: 1.08rem; cursor: pointer; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: '+'; font-family: var(--display); font-weight: 900; font-size: 1.6rem; line-height: .9; transition: transform .25s var(--ease); }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { padding: 0 0 20px; max-width: 60ch; }
+@media (max-width: 800px) { .close { grid-template-columns: 1fr; } }
+
+footer { background: var(--night); color: rgba(255,255,255,.82); padding: 64px var(--pad) 110px; font-size: .95rem; }
+.foot { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 36px; }
+.foot .wordmark { color: #fff; font-size: 2.2rem; }
+.foot h3 { color: #fff; font-size: 1rem; margin-bottom: 10px; }
+.foot li { padding: 3px 0; }
+.foot a { text-decoration: none; }
+.foot a:hover { text-decoration: underline; }
+.legal { margin-top: 44px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.18); font-size: .82rem; line-height: 1.55; max-width: 90ch; }
+@media (max-width: 700px) { .foot { grid-template-columns: 1fr; } }
+
+.concept { position: fixed; right: 14px; bottom: 14px; z-index: 20; display: flex; gap: 10px; align-items: center; padding: 9px 14px; border-radius: 99px; background: #fff; color: var(--ink); font-size: .84rem; font-weight: 600; box-shadow: 0 6px 24px rgba(23,11,43,.28); }
+.concept a { text-underline-offset: .2em; }
+.concept em { font-style: normal; }
+@media (max-width: 600px) { .concept { padding: 7px 12px; font-size: .78rem; } .concept em { display: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-delay: 0s !important; }
+}
+</style>
+</head>
+<body>
+<canvas id="stage" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <a class="wordmark" href="#top">Vitamin <i>Energy</i></a>
+  <nav class="nav__links" aria-label="Main">
+    <a href="#day">The day</a>
+    <a href="#needs">Extra Strength</a>
+    <a href="#trial">Clinical trial</a>
+    <a href="#flavors">Flavors</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <a class="btn btn--small nav__cta" href="#bundle"><span>Choose your&nbsp;</span>bundle</a>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="hero__copy z">
+    <div class="hero__head">
+      <h1 class="display">Energy, with Benefits<sup>™</sup></h1>
+      <p>One 1.93 oz shot in the morning. Up to 7+ hours of energy, with B vitamins, zero sugar and no sugar crash.*</p>
+    </div>
+    <div class="hero__cta">
+      <a class="btn" href="#bundle">Choose your bundle</a>
+      <a class="link" href="#trial">See the clinical trial results</a>
+    </div>
+  </div>
+  <div class="hero__stage">
+    <div class="sun" aria-hidden="true"></div>
+    <div class="hero__slot z" data-bottle-slot data-bottle-drag data-ry="4" data-rz="-5"><div class="fallback" id="fallback"></div></div>
+  </div>
+  <div class="ruler z">
+    <p><b>One shot</b><span>up to 7+ hours of energy*</span></p>
+    <div class="ruler__bar"><span></span></div>
+    <ol aria-hidden="true"><li>7 AM</li><li>8</li><li>9</li><li>10</li><li>11</li><li>12 PM</li><li>1</li><li>2 PM</li></ol>
+  </div>
+</section>
+
+<section class="sec day" id="day">
+  <div class="sec__head z">
+    <h2 class="display">Take it at seven. Still going at two.</h2>
+    <p class="lede">One shot gives up to 7+ hours of energy.* Here is one way a day can go.</p>
+  </div>
+  <div class="timeline z" id="timeline">
+    <span class="timeline__fill" aria-hidden="true"></span>
+    <ol>
+      <li><time datetime="07:00">7:00<small>AM</small></time><div><h3>Shake it, break it, take it</h3><p>Give the shot a gentle shake, break the perforation, take off the cap and drink the whole thing.</p></div></li>
+      <li><time datetime="08:00">8:00<small>AM</small></time><div><h3>The long drive</h3><p>A spare shot rides in a cup holder, a pocket or a backpack.</p></div></li>
+      <li><time datetime="10:00">10:00<small>AM</small></time><div><h3>The long work day</h3><p>Meetings, deadlines or a study session. B6 and B12 come along with the caffeine.*</p></div></li>
+      <li><time datetime="12:30">12:30<small>PM</small></time><div><h3>The workout</h3><p>1.93 oz instead of 16, so there is no belly full of liquid when you train.*</p></div></li>
+      <li><time datetime="14:00">2:00<small>PM</small></time><div><h3>No sugar crash</h3><p>One shot gives up to 7+ hours of energy.* No sugar went in, so there is no sugar crash on the way out.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec needs" id="needs">
+  <div class="needs__slot" data-bottle-slot data-ry="-18" data-rz="6"></div>
+  <div class="z">
+    <h2 class="display">Pick what today needs.</h2>
+    <div class="tabs" role="tablist" aria-label="Extra Strength lines" id="tabs"></div>
+    <div role="tabpanel" id="needPanel" aria-live="polite">
+      <p class="needs__text" id="needText"></p>
+      <div class="needs__buy"><button class="btn btn--ink" type="button" id="needAdd"></button><span id="needMeta"></span></div>
+    </div>
+    <div class="label">
+      <h3>In every shot</h3>
+      <dl>
+        <div><dt>Natural caffeine</dt><dd>260 mg</dd></div>
+        <div><dt>Sugar</dt><dd>0 g</dd></div>
+        <div><dt>Net carbs</dt><dd>0 g</dd></div>
+        <div><dt>Vitamin B6</dt><dd>Included</dd></div>
+        <div><dt>Vitamin B12</dt><dd>Included</dd></div>
+        <div><dt>Size</dt><dd>1.93 fl oz</dd></div>
+      </dl>
+      <p>Vegan. Kosher. Keto friendly. Made in USA.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec trial" id="trial">
+  <div class="sec__head z">
+    <h2 class="display">Clinically tested for 14 days.</h2>
+    <p class="lede">People in the trial took Vitamin Energy for two weeks, then reported how they felt.</p>
+  </div>
+  <ul class="trial__grid z">
+    <li><b>89<small>%</small></b><span>reported boosted energy</span></li>
+    <li><b>75<small>%</small></b><span>reported enhanced focus</span></li>
+    <li><b>66<small>%</small></b><span>felt energized very quickly</span></li>
+    <li><b>64.3<small>%</small></b><span>reported a mood boost</span></li>
+  </ul>
+  <a class="link z" href="#trial">Read the full clinical breakdown (PDF)</a>
+</section>
+
+<section class="sec lineup" id="flavors">
+  <div class="sec__head z">
+    <h2 class="display">Eleven flavors, all zero sugar.</h2>
+    <p class="lede">Every flavor ships as a 12-pack. Scroll the shelf.</p>
+  </div>
+  <ul class="rail z" id="rail" tabindex="0" aria-label="Flavors"></ul>
+</section>
+
+<section class="sec who">
+  <div class="z">
+    <h2 class="display">Built for active adults.</h2>
+    <p>For people on the go: extra immune support and recovery so you keep going stronger and longer.*</p>
+  </div>
+  <div class="z">
+    <h2 class="display">First made for pro athletes.</h2>
+    <p>Vitamin Energy was originally crafted for elite athletes who wanted a healthier energy shot to perform on.</p>
+  </div>
+</section>
+
+<section class="sec numbers">
+  <ul class="z">
+    <li><b>1,600+</b><span>five-star reviews</span></li>
+    <li><b>&lt;$2.99</b><span>per shot</span></li>
+    <li><b>0 g</b><span>sugar, in every flavor</span></li>
+    <li><b>100%</b><span>money-back guarantee</span></li>
+  </ul>
+</section>
+
+<section class="sec bundle" id="bundle">
+  <div class="sec__head z">
+    <h2 class="display">Choose your bundle.</h2>
+    <p class="lede">Each 12-pack is twelve mornings. Two or more ship free.</p>
+  </div>
+  <div class="bundle__grid z">
+    <form id="bundleForm">
+      <fieldset style="border:0;padding:0;margin:0">
+        <legend class="sr">How many 12-packs</legend>
+        <div class="tiers" id="tiers"></div>
+      </fieldset>
+      <label class="field">Flavor
+        <select id="flavorSelect"></select>
+      </label>
+    </form>
+    <aside class="summary" aria-labelledby="sumTitle">
+      <h3 id="sumTitle">Your bundle</h3>
+      <dl>
+        <div><dt id="sumLine"></dt><dd id="sumSub"></dd></div>
+        <div><dt>Shots</dt><dd id="sumShots"></dd></div>
+        <div><dt>Shipping</dt><dd id="sumShip"></dd></div>
+        <div class="total"><dt>Total</dt><dd id="sumTotal"></dd></div>
+      </dl>
+      <button class="btn" type="button" id="checkout">Check out</button>
+      <p class="summary__note" id="sumNote" role="status"></p>
+    </aside>
+  </div>
+</section>
+
+<section class="sec close" id="faq">
+  <div class="z">
+    <h2 class="display">Try it, risk-free.</h2>
+    <p class="lede" style="margin-top:18px">Every order comes with a 100% satisfaction guarantee. If you don't love it, you get a full, no-hassle refund.</p>
+    <p style="margin-top:44px;font-weight:700">Also on the shelf at</p>
+    <ul class="stores"><li>Amazon</li><li>Walmart</li><li>GNC</li><li>Circle K</li><li>Casey's</li><li>Mapco</li><li>Town Pump</li><li>United Pacific</li></ul>
+  </div>
+  <div class="faq z">
+    <details><summary>How soon will my order ship?</summary><p>Orders ship within 1 to 3 business days.</p></details>
+    <details><summary>Are Vitamin Energy products diet friendly?</summary><p>Yes. Every shot is keto, vegan and vegetarian friendly.</p></details>
+    <details><summary>Do you allow refunds or returns?</summary><p>Yes. Every order has a 100% money-back guarantee if you aren't satisfied.</p></details>
+    <details><summary>Will I be charged for a replacement item?</summary><p>No. If you aren't satisfied, or the package was damaged in shipping, contact us and we'll make it right.</p></details>
+    <details><summary>How can I track my order?</summary><p>You'll get a confirmation email with tracking information as soon as your order ships.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="foot">
+    <div>
+      <p class="wordmark">Vitamin <i>Energy</i></p>
+      <p style="margin-top:10px;max-width:34ch">Energy, with Benefits™. Vegan, kosher, zero sugar and made in the USA.</p>
+    </div>
+    <div>
+      <h3>Help</h3>
+      <ul>
+        <li><a href="tel:18004203106">1-800-420-3106</a></li>
+        <li><a href="mailto:support@vitaminenergy.com">support@vitaminenergy.com</a></li>
+        <li>Mon to Fri, 9am to 5pm EST</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Store</h3>
+      <ul>
+        <li><a href="#top">Your account</a></li>
+        <li><a href="#top">Refund policy</a></li>
+        <li><a href="#top">Privacy policy</a></li>
+        <li><a href="#top">Terms of service</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="legal">*These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease. The day timeline is an illustration of use, not measured data. This page is a design concept prepared for Vitamin Energy and is not the live store. Checkout and account links are switched off.</p>
+</footer>
+
+<p class="concept"><span>Concept B<em>, design mockup</em></span> <a href="../a/">See concept A</a> <a href="../">Both</a></p>
+<p class="sr" id="live" aria-live="polite"></p>
+
+<script type="module">
+import { FLAVORS, byId, PACK_PRICE, FREE_SHIPPING_AT, money } from '../assets/data.js';
+import { createStage, svgBottle } from '../assets/bottle.js';
+
+const $ = (s) => document.querySelector(s);
+let stage = null;
+
+// ---------- extra strength tabs ----------
+const NEEDS = [
+  { key: 'Immune+', id: 'orange-tango', text: 'Supports your immune system and gives you energy for the day ahead.*' },
+  { key: 'Focus+', id: 'berry-vibe', text: 'Brain power, cognitive focus and energy in one shot.*' },
+  { key: 'Workout+', id: 'sour-apple', text: 'A pre-workout boost for long-lasting performance and endurance.*' },
+];
+let need = NEEDS[0];
+$('#tabs').innerHTML = NEEDS.map((n, i) => `<button type="button" role="tab" aria-controls="needPanel" aria-selected="${!i}" tabindex="${i ? -1 : 0}" data-key="${n.key}">${n.key}</button>`).join('');
+function setNeed(n, animate = true) {
+  need = n;
+  const f = byId(n.id);
+  document.querySelectorAll('#tabs button').forEach((b) => {
+    const on = b.dataset.key === n.key;
+    b.setAttribute('aria-selected', on);
+    b.tabIndex = on ? 0 : -1;
+  });
+  $('#needText').textContent = n.text;
+  $('#needAdd').textContent = `Get ${n.key} in ${f.name}`;
+  $('#needMeta').textContent = `12-pack, ${money(PACK_PRICE)}`;
+  $('#fallback').innerHTML = svgBottle(f);
+  stage?.setFlavor(f, { animate });
+}
+$('#tabs').addEventListener('click', (e) => {
+  const b = e.target.closest('button');
+  if (b) setNeed(NEEDS.find((n) => n.key === b.dataset.key));
+});
+$('#tabs').addEventListener('keydown', (e) => {
+  const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+  if (!d) return;
+  const n = NEEDS[(NEEDS.indexOf(need) + d + NEEDS.length) % NEEDS.length];
+  setNeed(n);
+  $(`#tabs button[data-key="${n.key}"]`).focus();
+});
+
+// ---------- flavor shelf ----------
+$('#rail').innerHTML = FLAVORS.map((f) => `
+  <li class="tile" style="--c:${f.color};--o:${f.on}">
+    <h3>${f.name}</h3>
+    ${svgBottle(f)}
+    <div class="tile__meta"><span>${f.reviews ? f.reviews + ' reviews' : 'New'}</span><button type="button" class="btn btn--small" data-pick="${f.id}" aria-label="Choose ${f.name} for your bundle">Choose</button></div>
+  </li>`).join('');
+
+// ---------- bundle ----------
+const TIERS = [1, 2, 3, 4, 7];
+let packs = 2;
+$('#tiers').innerHTML = TIERS.map((n) => `
+  <label><input type="radio" name="packs" value="${n}" ${n === packs ? 'checked' : ''}>
+    <b>${n}</b><span>${n === 1 ? '12-pack' : '12-packs'}</span><em>${n * PACK_PRICE >= FREE_SHIPPING_AT ? 'Free shipping' : ''}</em></label>`).join('');
+$('#flavorSelect').innerHTML = FLAVORS.map((f) => `<option value="${f.id}">${f.name}</option>`).join('');
+function renderBundle() {
+  const f = byId($('#flavorSelect').value);
+  const sub = packs * PACK_PRICE;
+  $('#sumLine').textContent = `${packs} × ${f.name} 12-pack`;
+  $('#sumSub').textContent = money(sub);
+  $('#sumShots').textContent = `${packs * 12} at ${money(sub / (packs * 12))} each`;
+  $('#sumShip').textContent = sub >= FREE_SHIPPING_AT ? 'Free' : 'Calculated at checkout';
+  $('#sumTotal').textContent = money(sub);
+  $('#sumNote').textContent = '';
+}
+$('#bundleForm').addEventListener('change', (e) => {
+  if (e.target.name === 'packs') packs = +e.target.value;
+  renderBundle();
+});
+function pick(id) {
+  $('#flavorSelect').value = id;
+  renderBundle();
+  $('#bundle').scrollIntoView();
+  $('#live').textContent = `${byId(id).name} chosen for your bundle.`;
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-pick]');
+  if (b) pick(b.dataset.pick);
+});
+$('#needAdd').addEventListener('click', () => pick(need.id));
+$('#checkout').addEventListener('click', () => {
+  $('#sumNote').textContent = 'Checkout is switched off in this mockup. In the build this hands the bundle to Shopify checkout.';
+});
+
+// ---------- scroll-linked: sun rise and the day rail ----------
+const hero = $('.hero'), tl = $('#timeline');
+let ticking = false;
+function onScroll() {
+  ticking = false;
+  const vh = innerHeight;
+  document.documentElement.style.setProperty('--rise', Math.min(1, Math.max(0, scrollY / (hero.offsetHeight * 0.8))).toFixed(3));
+  const r = tl.getBoundingClientRect();
+  tl.style.setProperty('--day', Math.min(1, Math.max(0, (vh * 0.6 - r.top) / r.height)).toFixed(3));
+}
+addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+onScroll();
+
+setNeed(need, false);
+renderBundle();
+stage = await createStage({ canvas: $('#stage'), flavor: byId(need.id), font: 'Big Shoulders Display', motes: true });
+</script>
+</body>
+</html>
